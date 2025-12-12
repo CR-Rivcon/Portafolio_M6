@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iniciar sesión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container mt-5" style="max-width: 520px;">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Iniciar sesión</h1>
+
+        {% if form.errors %}
+          <div class="alert alert-danger">Usuario o contraseña inválidos.</div>
+        {% endif %}
+
+        {% if next %}
+          <div class="alert alert-info">Debes iniciar sesión para continuar.</div>
+        {% endif %}
+
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label" for="id_username">Usuario</label>
+            <input class="form-control" type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username">
+          </div>
+          <div class="mb-3">
+            <label class="form-label" for="id_password">Contraseña</label>
+            <input class="form-control" type="password" name="password" autocomplete="current-password" required id="id_password">
+          </div>
+
+          <input type="hidden" name="next" value="{{ next }}">
+
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary" type="submit">Entrar</button>
+            <a class="btn btn-outline-secondary" href="{% url 'productos:lista_productos' %}">Volver</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
